@@ -178,8 +178,11 @@ function wdev_set_mesh_params(name, data)
 function wdev_set_up(name, up)
 {
 	let ret = rtnl.request(rtnl.const.RTM_SETLINK, 0, { dev: name, change: 1, flags: up ? 1 : 0 });
-	if (!ret)
+	if (!ret) {
+		if (system(["ip", "link", "set", "dev", name, up ? "up" : "down"]) == 0)
+			return null;
 		return rtnl.error() ?? "Could not set the interface flags";
+	}
 
 	return null;
 }

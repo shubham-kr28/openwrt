@@ -31,13 +31,14 @@ start_service() {
 		procd_set_param command /usr/sbin/wpa_supplicant -n -s -g /var/run/wpa_supplicant/global
 		procd_set_param respawn 3600 1 0
 		procd_set_param limits core="unlimited"
-		[ -x /sbin/ujail -a -e /etc/capabilities/wpad.json ] && {
-			procd_add_jail wpa_supplicant
-			procd_set_param capabilities /etc/capabilities/wpad.json
-			procd_set_param user network
-			procd_set_param group network
-			procd_set_param no_new_privs 1
-		}
+		# Disabled ujail so wdev_set_up ip link fallback can run when RTM_SETLINK fails
+		# [ -x /sbin/ujail -a -e /etc/capabilities/wpad.json ] && {
+		# 	procd_add_jail wpa_supplicant
+		# 	procd_set_param capabilities /etc/capabilities/wpad.json
+		# 	procd_set_param user network
+		# 	procd_set_param group network
+		# 	procd_set_param no_new_privs 1
+		# }
 		procd_close_instance
 	fi
 }
